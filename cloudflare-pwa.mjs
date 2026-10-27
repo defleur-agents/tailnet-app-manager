@@ -90,7 +90,12 @@ function installScriptFor(app) {
   const base = routeBase(app.path);
   const scopeJson = JSON.stringify(base);
   const workerJson = JSON.stringify(`${base}${PWA_ASSET_PREFIX}/service-worker.js`);
+  const nameJson = JSON.stringify(app.shortName || app.name || 'this app');
   return `(() => {
+  // The gateway also decorates hosted app HTML. Stop BEFORE listeners, timers or
+  // worker lookup: shared Wizard resources alone own hosted install/update policy.
+  // This is suppression only, never a host trust check or cleanup authority.
+  if (window.top !== window) return;
   const scope = ${scopeJson};
   const worker = ${workerJson};
   async function ensureScopedWorker() {
@@ -107,6 +112,48 @@ function installScriptFor(app) {
   const schedule = () => setTimeout(ensureScopedWorker, 750);
   if (document.readyState === 'complete') schedule();
   else window.addEventListener('load', schedule, { once: true });
+  // Per-app install banner. Chrome's own menu checks the whole origin, so one installed sibling makes every
+  // private app read "already installed" and "Open" fails. The page prompt checks THIS app's start_url/id,
+  // so it installs each app as its own PWA. Shown only when Chrome actually offers the prompt.
+  if (matchMedia('(display-mode: standalone)').matches) return;
+  const name = ${nameJson};
+  const key = 'wz-pwa-dismissed:' + scope;
+  let deferred = null;
+  const dismissedRecently = () => { try { return Date.now() - Number(localStorage.getItem(key) || 0) < 7 * 864e5; } catch (e) { return false; } };
+  const remove = () => document.getElementById('wz-pwa-install')?.remove();
+  function show() {
+    // Apps that ship their own install banner (CineQ, Wizard OS) mark it with data-pwa-name; let theirs win.
+    if (document.querySelector('script[data-pwa-name]')) return;
+    if (!deferred || dismissedRecently() || document.getElementById('wz-pwa-install') || !document.body) return;
+    const bar = document.createElement('div');
+    bar.id = 'wz-pwa-install';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Install ' + name);
+    bar.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#11131c;color:#f2f3f7;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.45);font:500 14px/1.3 system-ui,sans-serif';
+    const label = document.createElement('span');
+    label.style.cssText = 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    label.textContent = 'Install ' + name + ' as its own app';
+    const install = document.createElement('button');
+    install.type = 'button'; install.textContent = 'Install';
+    install.style.cssText = 'border:0;border-radius:10px;padding:8px 14px;background:#7a5cff;color:#fff;font:600 14px system-ui,sans-serif';
+    const close = document.createElement('button');
+    close.type = 'button'; close.textContent = '\u2715'; close.setAttribute('aria-label', 'Not now');
+    close.style.cssText = 'border:0;background:transparent;color:#a9adbd;font:600 16px system-ui,sans-serif;padding:6px';
+    install.addEventListener('click', async () => {
+      const prompt = deferred; deferred = null; remove();
+      if (!prompt) return;
+      try { await prompt.prompt(); await prompt.userChoice; } catch (error) { console.warn('PWA install prompt unavailable', error); }
+    });
+    close.addEventListener('click', () => { try { localStorage.setItem(key, String(Date.now())); } catch (e) {} remove(); });
+    bar.append(label, install, close);
+    document.body.appendChild(bar);
+  }
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferred = event;
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show, { once: true });
+  });
+  window.addEventListener('appinstalled', () => { deferred = null; remove(); });
 })();
 `;
 }

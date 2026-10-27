@@ -252,11 +252,74 @@
     "/mizel": {
       "target": "http://127.0.0.1:8790"
     },
+    "/mizel-desktop": {
+      "target": "http://127.0.0.1:8987"
+    },
     "/wizard-music-home": {
       "target": "http://127.0.0.1:8991"
     },
     "/wizard-music-navidrome": {
       "target": "http://127.0.0.1:8992"
+    },
+    "/meetings": {
+      "target": "http://127.0.0.1:8973/meetings"
+    },
+    "/wizard-shopping": {
+      "target": "http://127.0.0.1:9285/wizard-shopping"
+    },
+    "/mizel-preview": {
+      "target": "http://127.0.0.1:8974/mizel-preview"
+    },
+    "/wizard-topics-preview": {
+      "target": "http://127.0.0.1:9284/wizard-topics-preview"
+    },
+    "/topic-exchange-preview": {
+      "target": "http://127.0.0.1:8834/topic-exchange-preview",
+      "override": "Topic Exchange preview (Mizel 2026-10-08 follow-up)"
+    },
+    "/mizel-live": {
+      "target": "http://127.0.0.1:8976/mizel-live",
+      "override": "Mizel Live \u2014 live mode preview (build step 1)"
+    },
+    "/wizard-ux-views-mock": {
+      "target": "http://127.0.0.1:9391/wizard-os-home"
+    },
+    "/wizard-projects": {
+      "target": "http://127.0.0.1:9286/wizard-projects",
+      "override": "Wizard Projects app (read-only project tree)"
+    },
+    "/wizard-calendar": {
+      "target": "http://127.0.0.1:9287/wizard-calendar",
+      "override": "Wizard Calendar (Google Calendar widget app)"
+    },
+    "/wizard-search": {
+      "target": "http://127.0.0.1:9288/wizard-search",
+      "override": "Wizard Search (private image search + AI overview)"
+    },
+    "/android-apps": {
+      "target": "http://127.0.0.1:9414/android-apps",
+      "override": "Android Apps (Wizard app: phone apps, verified installs, Play hand-off)"
+    },
+    "/meditation": {
+      "target": "http://127.0.0.1:9420/meditation"
+    },
+    "/video-editor": {
+      "target": "http://127.0.0.1:9592/video-editor",
+      "override": "Video Editor (Wizard app: DeFleur shorts)"
+    },
+    "/morning": {
+      "target": "http://127.0.0.1:9436/morning"
+    },
+    "/mindfeed": {
+      "target": "http://127.0.0.1:9447/mindfeed"
+    },
+    "/photos": {
+      "target": "http://127.0.0.1:9418/photos",
+      "override": "Photos (Wizard app: phone photo backup)"
+    },
+    "/usuals": {
+      "target": "http://127.0.0.1:9426/usuals",
+      "override": "Food (Wizard app: native saved orders)"
     }
   }
 }
