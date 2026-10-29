@@ -320,6 +320,10 @@
     "/usuals": {
       "target": "http://127.0.0.1:9426/usuals",
       "override": "Food (Wizard app: native saved orders)"
+    },
+    "/wizard-search/preview": {
+      "target": "http://127.0.0.1:19289/",
+      "override": "Isolated Oscar Search preview; original Search root unchanged"
     }
   }
 }
