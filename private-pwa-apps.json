@@ -416,6 +416,14 @@
       "icon512": "youtube-transcript-512.png",
       "iconMode": "source",
       "iconSource": "/apps/assets/app-youtube-transcript.png"
+    },
+    "/movies": {
+      "name": "Movies",
+      "shortName": "Movies",
+      "icon192": "cinequeue-192.png",
+      "icon512": "cinequeue-512.png",
+      "iconMode": "source",
+      "iconSource": "/movies/icon-512.png"
     }
   }
 }

@@ -300,9 +300,6 @@
       "target": "http://127.0.0.1:9414/android-apps",
       "override": "Android Apps (Wizard app: phone apps, verified installs, Play hand-off)"
     },
-    "/meditation": {
-      "target": "http://127.0.0.1:9420/meditation"
-    },
     "/video-editor": {
       "target": "http://127.0.0.1:9592/video-editor",
       "override": "Video Editor (Wizard app: DeFleur shorts)"
@@ -317,13 +314,19 @@
       "target": "http://127.0.0.1:9418/photos",
       "override": "Photos (Wizard app: phone photo backup)"
     },
-    "/usuals": {
-      "target": "http://127.0.0.1:9426/usuals",
-      "override": "Food (Wizard app: native saved orders)"
+    "/food": {
+      "target": "http://127.0.0.1:9426/food",
+      "override": "Food (Wizard app: native saved orders; was /usuals)"
     },
     "/wizard-search/preview": {
       "target": "http://127.0.0.1:19289/",
       "override": "Isolated Oscar Search preview; original Search root unchanged"
+    },
+    "/movies": {
+      "target": "http://127.0.0.1:8767"
+    },
+    "/meditate": {
+      "target": "http://127.0.0.1:9420/meditation"
     }
   }
 }
