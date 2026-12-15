@@ -94,12 +94,6 @@
     "/console": {
       "target": "http://127.0.0.1:8810/console"
     },
-    "/console/claude": {
-      "target": "http://127.0.0.1:8812/vps-console/claude"
-    },
-    "/console/hermes": {
-      "target": "http://127.0.0.1:8813/vps-console/hermes"
-    },
     "/console/shell": {
       "target": "http://127.0.0.1:8811/vps-console/shell"
     },
@@ -279,7 +273,7 @@
     },
     "/mizel-live": {
       "target": "http://127.0.0.1:8976/mizel-live",
-      "override": "Mizel Live \u2014 live mode preview (build step 1)"
+      "override": "Mizel Live — live mode preview (build step 1)"
     },
     "/wizard-ux-views-mock": {
       "target": "http://127.0.0.1:9391/wizard-os-home"
@@ -293,8 +287,8 @@
       "override": "Wizard Calendar (Google Calendar widget app)"
     },
     "/wizard-search": {
-      "target": "http://127.0.0.1:9288/wizard-search",
-      "override": "Wizard Search (private image search + AI overview)"
+      "target": "http://127.0.0.1:19289/",
+      "override": "Packaged Search; legacy backend retained for rollback"
     },
     "/android-apps": {
       "target": "http://127.0.0.1:9414/android-apps",
@@ -320,13 +314,17 @@
     },
     "/wizard-search/preview": {
       "target": "http://127.0.0.1:19289/",
-      "override": "Isolated Oscar Search preview; original Search root unchanged"
+      "override": "Search compatibility alias; existing browser storage scope retained"
     },
     "/movies": {
       "target": "http://127.0.0.1:8767"
     },
     "/meditate": {
-      "target": "http://127.0.0.1:9420/meditation"
+      "target": "http://127.0.0.1:9232"
+    },
+    "/korean-tutor": {
+      "target": "http://127.0.0.1:9177/korean-tutor",
+      "override": "Private Korean voice tutor (ChatGPT-subscription realtime); owner-only"
     }
   }
 }

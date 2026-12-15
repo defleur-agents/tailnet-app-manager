@@ -219,7 +219,9 @@ const server = http.createServer((request, response) => {
     response.writeHead(upstreamResponse.statusCode || 502, headers);
     upstreamResponse.pipe(response);
   });
-  upstream.setTimeout(120_000, () => upstream.destroy(new Error("upstream timeout")));
+  // Long voice takes send nothing back until the whole transcript is ready (an 18-minute take needs ~4 min).
+  const idleMs = incoming.pathname === "/wizard/voice/transcribe" ? 900_000 : 120_000;
+  upstream.setTimeout(idleMs, () => upstream.destroy(new Error("upstream timeout")));
   upstream.on("error", (error) => {
     if (!response.headersSent) writeJson(response, 502, { ok: false, error: "origin-unavailable", route: route.path });
     else response.destroy(error);
