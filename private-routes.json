@@ -317,7 +317,8 @@
       "override": "Search compatibility alias; existing browser storage scope retained"
     },
     "/movies": {
-      "target": "http://127.0.0.1:8767"
+      "target": "http://127.0.0.1:9234",
+      "override": "Movies (Wizard app movies:wizardapps; merged 16 Dec 2026, was host cinequeue via 8767)"
     },
     "/meditate": {
       "target": "http://127.0.0.1:9232"
